@@ -9,6 +9,10 @@
   const mega = document.getElementById('mega');
   if (!burger || !mega || typeof HTMLDialogElement !== 'function') return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Reuse the header logo's link and image, so the drawer works on pages in subfolders too
+  const headerLogo = document.querySelector('.site-header__logo');
+  const home = headerLogo?.getAttribute('href') || './';
+  const logoSrc = headerLogo?.querySelector('img')?.getAttribute('src') || 'images/logo-tab.svg';
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const lenis = on => { if (window.Motion && Motion.lenis) Motion.lenis[on ? 'start' : 'stop'](); };
 
@@ -32,7 +36,7 @@
   drawer.setAttribute('data-lenis-prevent', '');
   drawer.innerHTML = `
     <div class="drawer__top">
-      <a class="drawer__logo" href="/"><img src="images/logo-tab.svg" alt="Saint Cecilia Parish" width="140" height="63"></a>
+      <a class="drawer__logo" href="${esc(home)}"><img src="${esc(logoSrc)}" alt="Saint Cecilia Parish" width="140" height="63"></a>
       <button class="drawer__close" type="button" aria-label="Close menu"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
     <nav class="drawer__nav" aria-label="Main">${groups}</nav>
