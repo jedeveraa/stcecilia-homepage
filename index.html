@@ -6,13 +6,13 @@
 <title>Saint Cecilia Catholic Church</title>
 <meta name="description" content="Saint Cecilia Parish. Mass times, sacraments, ministries and parish life.">
 <link rel="preload" href="fonts/SabonRoman.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="modal.css">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/modal.css">
 <!-- xd-motion: everything below is the motion layer. Static layout = styles.css only. -->
-<link rel="stylesheet" href="motion-core.css">
-<link rel="stylesheet" href="animations.css">
+<link rel="stylesheet" href="css/motion-core.css">
+<link rel="stylesheet" href="css/animations.css">
 <!-- responsive: everything below 1440 (1440 and up = the XD layout, untouched) -->
-<link rel="stylesheet" href="responsive.css">
+<link rel="stylesheet" href="css/responsive.css">
 <script>
   /* Motion is on by default. Playwright (the XD diff) and ?static get the plain static layout.
      ?motion forces motion on, even under Playwright (used by motion_smoke.mjs). */
@@ -21,8 +21,8 @@
     if (/[?&]motion\b/.test(q) || (!navigator.webdriver && !/[?&]static\b/.test(q))) document.documentElement.classList.add('js');
   })();
 </script>
-<script src="motion-core.js" defer></script>
-<script src="main.js" defer></script>
+<script src="js/motion-core.js" defer></script>
+<script src="js/main.js" defer></script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -385,6 +385,7 @@
 
 <!-- ============ THIS SEASON ============ -->
 <section class="season">
+  <div class="season__pin" aria-hidden="true"><img class="season__church" src="images/church-outline.png" alt="" width="985" height="1064" decoding="async"></div>
   <div class="wrap">
     <h2 class="h-section" data-split>This season at Saint Cecilia</h2>
     <div class="season__row season__row--1">
@@ -674,7 +675,7 @@
     </div>
   </div>
 </dialog>
-<script src="responsive.js" defer></script>
-<script src="modal.js" defer></script>
+<script src="js/responsive.js" defer></script>
+<script src="js/modal.js" defer></script>
 </body>
 </html>

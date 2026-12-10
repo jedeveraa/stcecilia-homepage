@@ -227,6 +227,7 @@
 
   /* this season: two columns per row */
   .season { padding-bottom: var(--sp); }
+  .season__pin { display: none; }   /* no open space beside the heading at this width */
   .season h2 { width: auto; margin-top: var(--sp); }
   .season__row { gap: 24px; align-items: stretch; }
   .season__row--1 { margin-top: 48px; }

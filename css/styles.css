@@ -1,9 +1,9 @@
 /* Saint Cecilia Parish, home page. Built from XD artboard "SCP - Home Page" (1440 x 8057).
    All px values come from spec/layout.txt (XD baselines converted to CSS line-box tops). */
 
-@font-face { font-family: "Sabon"; src: url(fonts/SabonRoman.ttf) format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
-@font-face { font-family: "Trebuchet MS"; src: url(fonts/TrebuchetMS.ttf) format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
-@font-face { font-family: "Trebuchet MS"; src: url(fonts/TrebuchetMS-Italic.ttf) format("truetype"); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: "Sabon"; src: url(../fonts/SabonRoman.ttf) format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Trebuchet MS"; src: url(../fonts/TrebuchetMS.ttf) format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Trebuchet MS"; src: url(../fonts/TrebuchetMS-Italic.ttf) format("truetype"); font-weight: 400; font-style: italic; font-display: block; }
 
 :root {
   --wine: #975060;
@@ -253,7 +253,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .ministry .more { margin-top: 14px; }
 
 /* ======================================================= THIS SEASON (4516 to 6158) */
-.season { height: 1642px; }
+.season { position: relative; height: 1642px; overflow: clip; }
+.season > .wrap { z-index: 1; }
+/* church line drawing, pinned to the bottom right of the screen like background-attachment: fixed.
+   The pin layer covers the section and clip-path cuts the fixed image to it, so it only shows while
+   the section scrolls past. (Works on iOS, unlike background-attachment: fixed.) */
+.season__pin { position: absolute; inset: 0; z-index: 0; clip-path: inset(0); pointer-events: none; }
+.season__church { position: fixed; bottom: 40px; right: max(0px, calc(50% - 690px)); width: min(560px, 46vw); height: auto; opacity: .3; user-select: none; }
 .season h2 { width: 378px; margin: 66px 0 0 -2px; }
 .season__row { display: flex; align-items: flex-start; }
 .season__row--1 { margin-top: 98px; }

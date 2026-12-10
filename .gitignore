@@ -1,7 +1,3 @@
 .DS_Store
-diff/
-tools/
-spec/
-exports/
-review.html
 node_modules/
+_build/
