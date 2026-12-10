@@ -105,7 +105,7 @@
   color: var(--olive-dk);
   transition: color .3s var(--ease), padding-left .45s var(--ease-out);
 }
-.mega__links small { font-family: var(--sans); font-style: italic; font-size: 12px; letter-spacing: 0; color: var(--ink); opacity: .5; }
+/* menu numbers (01-04) removed on request 2026-12-10 */
 .mega__links svg { width: 17.27px; height: 17.27px; margin-left: auto; align-self: center; flex: none; color: var(--wine); opacity: 0; translate: -8px 8px; transition: opacity .35s, translate .45s var(--ease-out); }
 .mega__links a:hover { color: var(--wine); padding-left: 8px; }
 .mega__links a:hover svg { opacity: 1; translate: 0 0; }
