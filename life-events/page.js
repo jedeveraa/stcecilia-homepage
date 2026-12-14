@@ -1,4 +1,4 @@
-/* page.js: Baptisms, Weddings & Funerals page features. Runs with motion on or off (these are features, not motion).
+/* page.js: Infant Baptisms, Weddings & Funerals page features. Runs with motion on or off (these are features, not motion).
    - Card live lines: the next Infant Baptism (from the card's data-dates), and the earliest month a wedding can be booked
    - Card buttons: preselect the life event in the inquiry form and move to it
    - Inquiry form: the extra questions change with the life event, required fields are checked, then a thank-you shows.
