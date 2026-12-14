@@ -1,0 +1,225 @@
+/* page.css: Parish Ministries (/parish-ministries/). Loaded after the shared site CSS.
+   Same tokens and tiers as the other inner pages: 1240+ desktop, 1024-1239 fluid, 768-1023 tablet, 767 and down mobile.
+   The filter is a compact white bar (as in the Figma): category chips with counts, search on the right, status line under a rule.
+   Square white cards on the cream band, then the Safe Environment panel. */
+
+.page-min main .btn, .page-hero__actions .btn { padding-inline: 24px; }
+.page-min [hidden] { display: none !important; }
+.page-min main .eyebrow { width: max-content; padding-right: 2px; }
+.page-min main :focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+.page-hero :focus-visible, .safe__panel :focus-visible { outline-color: var(--gold); }
+.h-sub { font-family: var(--serif); font-weight: 400; font-size: 56px; line-height: 64px; letter-spacing: var(--track); color: var(--olive-dk); }
+.arch-ico { position: relative; display: grid; place-items: center; width: 58px; height: 58px; border: 1px solid var(--sage); border-radius: 29px 29px 0 0; color: var(--olive); flex: none; }
+.arch-ico svg { width: 24px; height: 24px; margin-top: 4px; }
+.arch-ico--light { border-color: rgba(255, 255, 255, .45); color: #fff; }
+.btn__ico { width: 16px; height: 16px; margin: 4px 9px 0 0; flex: none; }
+
+/* category marks: a small arch in the category color. The strip and the cards use the same mark, so the color tells the category. */
+.mark { display: inline-block; width: 8px; height: 10px; margin-right: 8px; border-radius: 4px 4px 0 0; vertical-align: -0.5px; flex: none; }
+.mark--liturgical { background: var(--wine); }
+.mark--fellowship { background: var(--olive); }
+.mark--young-adult { background: var(--gold); }
+.mark--senior-family { background: var(--mauve); }
+
+/* ======================================================= HERO (same build as Life Events) */
+.page-hero { height: auto; }
+.page-hero__shade {
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, .8), rgba(0, 0, 0, .42) 50%, rgba(0, 0, 0, .08) 80%),
+    linear-gradient(rgba(0, 0, 0, .3), rgba(0, 0, 0, .1) 40%, rgba(0, 0, 0, .72));
+}
+.min-hero .hero__photo { object-position: 50% 40%; }
+.page-hero > .wrap { padding: 214px 0 120px; }
+.crumbs ol { display: flex; flex-wrap: wrap; list-style: none; font-style: italic; font-size: 14px; line-height: 20px; }
+.crumbs li + li::before { content: "/"; margin: 0 10px; opacity: .55; }
+.crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.crumbs [aria-current] { color: var(--gold); }
+.page-hero__title { max-width: 720px; margin-top: 22px; font-family: var(--serif); font-weight: 400; font-size: 88px; line-height: 92px; letter-spacing: var(--track); }
+.page-hero__intro { max-width: 540px; margin-top: 24px; }
+.page-hero__actions { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 30px; }
+
+/* ======================================================= DIRECTORY (cream band, like the home Parish Ministries band) */
+.directory { padding: 104px 0 120px; background: var(--cream); scroll-margin-top: 0; }
+.directory__head .h-sub { max-width: 760px; margin-top: 18px; text-wrap: balance; }
+
+/* filter bar: one white panel, chips left, search right, status line under a rule */
+.filterbar { margin: 36px 0 24px; padding: 16px 20px 0; background: #fff; }
+.filterbar__row { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-bottom: 16px; border-bottom: 1px solid rgba(28, 20, 23, .12); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.chip { display: inline-flex; align-items: center; height: 40px; padding: 0 7px 0 13px; border: 1px solid rgba(28, 20, 23, .2); background: #fff; font-style: italic; font-size: 15px; line-height: 20px; color: var(--ink); white-space: nowrap; }
+.chip .mark { margin-right: 8px; }
+.chip__n { display: inline-grid; place-items: center; min-width: 24px; height: 24px; margin-left: 9px; padding: 0 6px; background: rgba(231, 220, 186, .65); font-style: normal; font-size: 12px; line-height: 1; color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--olive-dk); border-color: var(--olive-dk); color: #fff; }
+.chip[aria-pressed="true"] .chip__n { background: rgba(255, 255, 255, .18); color: #fff; }
+.chip[aria-pressed="true"] .mark { box-shadow: 0 0 0 1px rgba(255, 255, 255, .7); }
+.chip.is-zero:not([aria-pressed="true"]) { color: rgba(28, 20, 23, .5); }
+.chip.is-zero:not([aria-pressed="true"]) .chip__n { color: rgba(28, 20, 23, .5); }
+
+/* search: square field, the same border as the site forms */
+.finder { position: relative; flex: none; width: 300px; }
+.finder input {
+  display: block; width: 100%; height: 42px; padding: 0 42px;
+  border: 1px solid rgba(28, 20, 23, .3); border-radius: 0; background: #fff;
+  font: 15px/22px var(--sans); color: var(--ink); appearance: none;
+}
+.finder input::-webkit-search-cancel-button { display: none; }
+.finder input::placeholder { color: rgba(28, 20, 23, .62); font-style: italic; opacity: 1; }
+.finder input:hover { border-color: rgba(28, 20, 23, .55); }
+.finder input:focus { outline: none; border-color: var(--olive); box-shadow: 0 0 0 3px rgba(99, 113, 75, .25); }
+.finder__ico { position: absolute; left: 14px; top: 12px; width: 18px; height: 18px; color: var(--olive); pointer-events: none; }
+.finder__clear { position: absolute; right: 0; top: 0; display: grid; place-items: center; width: 42px; height: 42px; color: var(--ink); }
+.finder__clear svg { width: 12px; height: 12px; }
+.finder__clear:hover { color: var(--wine); }
+
+.directory__status { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 12px 0 14px; }
+.directory__count { font-size: 14px; line-height: 20px; }
+.directory__count .serif { font-size: 17px; color: var(--wine); }
+.directory__tip { font-style: italic; font-size: 13px; line-height: 20px; opacity: .78; text-align: right; }
+
+/* cards: white, square, 16px gutter (home gutter), no shadow */
+.min-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.min-card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 28px 28px 30px; background: #fff; cursor: pointer; }
+.min-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--wine); scale: 0 1; transform-origin: 0 50%; }
+.min-card__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.min-card__cat { display: flex; align-items: center; margin-top: 2px; font-style: italic; font-size: 13px; line-height: 18px; color: var(--ink); white-space: nowrap; }
+.min-card__title { margin-top: 22px; font-size: 29px; line-height: 33px; color: var(--olive-dk); text-wrap: balance; }
+.min-card__text { margin-top: 12px; font-size: 15px; line-height: 24px; }
+.min-card__facts { margin: 22px 0 26px; border-top: 1px solid rgba(28, 20, 23, .14); }
+.min-card__facts > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-bottom: 1px solid rgba(28, 20, 23, .08); font-size: 14px; line-height: 20px; }
+.min-card__facts > div:last-child { border-bottom: 0; }
+.min-card__facts dt { display: flex; align-items: center; gap: 8px; align-self: start; font-style: italic; font-size: 13px; line-height: 20px; color: var(--wine); }
+.min-card__facts dt svg { width: 15px; height: 15px; color: var(--olive); flex: none; }
+.min-card__btn { display: flex; width: 100%; margin-top: auto; }
+.min-card__btn.btn--outline .btn__ico { color: var(--wine); }
+
+/* empty state */
+.min-empty { grid-column: 1 / -1; padding: 56px 24px 60px; background: #fff; text-align: center; }
+.min-empty .arch-ico { margin: 0 auto; }
+.min-empty h3 { margin-top: 20px; font-size: 34px; line-height: 40px; color: var(--olive-dk); overflow-wrap: anywhere; }
+.min-empty p { max-width: 480px; margin: 12px auto 0; }
+.min-empty a { text-decoration: underline; text-decoration-color: rgba(28, 20, 23, .35); text-underline-offset: 3px; white-space: nowrap; }
+.min-empty .btn { margin-top: 26px; }
+
+/* ======================================================= SAFE ENVIRONMENT */
+.safe { padding: 112px 0 120px; scroll-margin-top: 0; }
+.safe .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 474px; column-gap: 72px; align-items: end; }
+.safe .h-sub { max-width: 600px; margin-top: 18px; text-wrap: balance; }
+.safe__lede { max-width: 540px; margin-top: 22px; }
+.safe__lede cite { font-style: italic; }
+.safe__panel { padding: 32px 32px 34px; background: var(--olive); color: #fff; }
+.safe__steps { margin-top: 22px; list-style: none; border-top: 1px solid rgba(255, 255, 255, .28); }
+.safe__steps li { display: grid; grid-template-columns: 18px minmax(0, 1fr); column-gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, .28); font-size: 15px; line-height: 22px; }
+.safe__steps svg { width: 18px; height: 18px; margin-top: 4px; color: var(--gold); }
+.safe__pt { display: block; font-size: 22px; line-height: 27px; }
+.safe__btn { display: flex; width: 100%; margin-top: 26px; white-space: normal; height: auto; min-height: 43px; padding-bottom: 9px; text-align: center; }
+
+/* ======================================================= DIALOGS (Far-Flung Flock sign-up, contact a leader) */
+.min-modal { width: min(680px, calc(100vw - 48px)); }
+.min-modal__bar { height: auto; align-items: flex-start; padding: 22px 16px 22px 32px; }
+.min-modal__names { flex: 1; min-width: 0; }
+.min-modal__tag { display: inline-flex; height: 28px; padding: 0 12px 0 10px; font-size: 13px; }
+.min-modal__tag svg { width: 14px; height: 14px; flex: none; }
+.min-modal .modal__title { margin-top: 12px; white-space: normal; text-wrap: balance; }
+.min-modal .modal__close { margin-top: -6px; }
+.field__req { color: var(--wine); }
+.choice__key { color: var(--olive-dk); }
+.min-form .join-form__errors { margin-top: 18px; }
+.min-form .field textarea {
+  display: block; width: 100%; min-height: 108px; padding: 11px 14px; border: 1px solid rgba(28, 20, 23, .28); border-radius: 0;
+  background: #fff; font: 16px/24px var(--sans); color: var(--ink); resize: vertical;
+}
+.min-form .field textarea:hover { border-color: rgba(28, 20, 23, .5); }
+.min-form .field textarea:focus { outline: none; border-color: var(--olive); box-shadow: 0 0 0 3px rgba(99, 113, 75, .22); }
+.min-form ::placeholder { color: rgba(28, 20, 23, .66); opacity: 1; }
+.min-form .choice > span { flex: 1; }
+.min-form .join-form__foot { align-items: flex-end; }
+.min-modal .btn .btn__ico { margin-top: 3px; }
+.min-done .modal-arch svg { width: 22px; height: 22px; }
+
+/* ======================================================= hover / focus: the card answers as one piece
+   (same language as the Life Events cards): wine rule sweeps across the top, title turns wine, the outline button fills olive. */
+@media (hover: hover) and (pointer: fine) {
+  .chip[aria-pressed="false"]:hover { border-color: rgba(28, 20, 23, .5); background: rgba(231, 220, 186, .22); }
+  .min-card:hover::before { scale: 1 1; }
+  .min-card:hover .min-card__title { color: var(--wine); }
+  .min-card:hover .min-card__btn.btn--outline { background-color: var(--olive-dk); border-color: var(--olive-dk); color: #fff; }
+  .min-card:hover .min-card__btn.btn--outline .btn__ico { color: var(--gold); }
+}
+.min-card:has(.min-card__btn:focus-visible)::before { scale: 1 1; }
+
+/* ======================================================= motion (html.js only, and only to answer the visitor) */
+.js .chip { transition: background-color .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease); }
+.js .chip:active { scale: .97; }
+.js .min-card::before { transition: scale .55s var(--ease-out); }
+.js .min-card__title { transition: color .35s var(--ease); }
+.js .min-card__btn { transition: translate .45s var(--ease-out), box-shadow .45s var(--ease-out), background-color .35s var(--ease), border-color .35s var(--ease), color .35s var(--ease), scale .25s var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  .js .min-card:hover .min-card__btn { translate: 0 -3px; box-shadow: 0 12px 22px -12px rgba(28, 20, 23, .5); }
+}
+/* a filter or search change: the cards that stay settle in, so the visitor sees the list changed */
+@keyframes min-in { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+.js .min-card.is-shown { animation: min-in .42s var(--ease-out) both; animation-delay: calc(min(var(--i, 0), 5) * 40ms); }
+@media (prefers-reduced-motion: reduce) {
+  .js .min-card.is-shown { animation: none; }
+  .js .min-card::before { transition: none; }
+  .js .chip:active { scale: 1; }
+}
+
+/* ======================================================= 1239 and down: fluid */
+@media (max-width: 1239px) {
+  .h-sub { font-size: 48px; line-height: 56px; }
+  .page-hero__title { font-size: 76px; line-height: 80px; }
+  .filterbar__row { flex-direction: column-reverse; align-items: stretch; gap: 14px; }
+  .finder { width: 100%; max-width: 420px; }
+  .min-card { padding: 26px 22px 28px; }
+  .min-card__title { font-size: 27px; line-height: 31px; }
+  .min-card__facts > div { grid-template-columns: 84px minmax(0, 1fr); }
+  .safe .wrap { grid-template-columns: minmax(0, 1fr) 420px; column-gap: 48px; }
+}
+
+/* ======================================================= 1023 and down: tablet */
+@media (max-width: 1023px) {
+  .h-sub { font-size: 42px; line-height: 50px; }
+  .page-hero > .wrap { padding: 214px 0 104px; }
+  .page-hero__title { font-size: 62px; line-height: 66px; }
+  .directory { padding: 88px 0 96px; }
+  .filterbar { margin-top: 28px; }
+  .finder { max-width: none; }
+  .directory__status { flex-direction: column; gap: 2px; }
+  .directory__tip { text-align: left; }
+  .min-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .safe { padding: 88px 0 96px; }
+  .safe .wrap { grid-template-columns: 1fr; }
+  .safe__panel { max-width: 560px; margin-top: 40px; }
+}
+
+/* ======================================================= 767 and down: mobile */
+@media (max-width: 767px) {
+  .h-sub { font-size: clamp(32px, 9vw, 38px); line-height: 1.15; }
+  .page-hero > .wrap { padding: calc(var(--tb) + 124px) 0 72px; }
+  .page-hero__title { margin-top: 16px; font-size: clamp(42px, 12vw, 54px); line-height: 1.05; }
+  .page-hero__intro { margin-top: 18px; }
+  .page-hero__actions { gap: 12px; }
+  .page-hero__actions .btn { width: 100%; white-space: normal; height: auto; min-height: 43px; padding: 9px 16px 9px; text-align: center; }
+  .directory { padding: 64px 0 72px; }
+  /* chips become one swipe row inside the bar */
+  .filterbar { margin: 24px 0 16px; padding: 14px 14px 0; }
+  .chips { flex-wrap: nowrap; margin: 0 -14px; padding: 0 14px 2px; overflow-x: auto; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; }
+  .min-grid { grid-template-columns: 1fr; gap: 12px; }
+  .min-card { padding: 24px 20px 24px; }
+  .min-card__title { margin-top: 18px; font-size: 27px; line-height: 31px; }
+  .min-card__btn { white-space: normal; height: auto; min-height: 43px; padding-bottom: 9px; text-align: center; }
+  .min-empty h3 { font-size: 28px; line-height: 34px; }
+  .safe { padding: 64px 0 72px; }
+  .safe__panel { padding: 26px 20px 28px; }
+  .min-modal { width: calc(100vw - 24px); max-height: calc(100dvh - 24px); }
+  .min-modal__bar { padding: 18px 8px 18px 20px; }
+  .min-modal .modal__title { font-size: 24px; line-height: 28px; }
+  .min-modal .modal__body { padding: 22px 20px 24px; }
+  .min-modal .join-form__row { grid-template-columns: 1fr; }
+  .min-form .join-form__foot { flex-direction: column; align-items: stretch; }
+  .min-form .join-form__actions { flex-direction: column-reverse; }
+  .min-form .join-form__actions .btn { width: 100%; white-space: normal; height: auto; min-height: 43px; padding-bottom: 9px; text-align: center; }
+}
