@@ -47,7 +47,7 @@
 .page-hero__intro { max-width: 540px; margin-top: 24px; }
 .page-hero__actions { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 30px; }
 
-/* ======================================================= ON THIS PAGE (sticks under the solid header: 82px, 64px on phones) */
+/* ======================================================= ON THIS PAGE (sticks under the solid header: 95px at 1280+, 82px below, 64px on phones) */
 .wwsf-nav { position: sticky; top: 0; z-index: 40; background: #fff; border-bottom: 1px solid var(--hairline); }
 .js .wwsf-nav { top: 82px; }
 .wwsf-nav .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; height: 62px; }
@@ -61,6 +61,10 @@
 
 /* anchored sections clear the header + this bar */
 .mission, .councils, .history, .campus { scroll-margin-top: 144px; }
+@media (min-width: 1280px) {   /* the white header is 95px here (keeps the office hours line) */
+  .js .wwsf-nav { top: 95px; }
+  .mission, .councils, .history, .campus { scroll-margin-top: 157px; }
+}
 
 /* ======================================================= MISSION + PILLARS (white) */
 .mission { padding: 120px 0 128px; }
