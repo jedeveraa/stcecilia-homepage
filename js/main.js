@@ -32,8 +32,18 @@
     const t = real && fine && e.target.closest && e.target.closest('.nav__trigger');
     if (t && t.getAttribute('aria-expanded') !== 'true') open(t);
   }, { passive: true });
+  // menu photos load on first use (pointer over the nav, keyboard focus, or the menu opening), not with every page
+  let photosIn = false;
+  const loadPhotos = () => {
+    if (photosIn) return;
+    photosIn = true;
+    $$('.mega__feature img[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); });
+  };
+  const nav = $('.nav');
+  if (nav) { nav.addEventListener('pointerenter', loadPhotos, { once: true }); nav.addEventListener('focusin', loadPhotos, { once: true }); }
   const open = t => {
     clearTimeout(closeT);
+    loadPhotos();
     if (t.getAttribute('aria-expanded') !== 'true') openedAt = Date.now();
     triggers.forEach(b => { const on = b === t; b.setAttribute('aria-expanded', on); b.parentElement.classList.toggle('is-open', on); });
     $$('.mega__panel').forEach(p => p.classList.toggle('is-active', p.id === t.dataset.panel));

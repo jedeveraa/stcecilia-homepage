@@ -102,7 +102,7 @@
 .js .mega .wrap { padding-top: 0; }   /* the mega sits inside .hero, whose .wrap has the hero padding */
 .mega__panel { display: none; grid-template-columns: 360px 1fr; gap: 80px; padding: 48px 0 52px; }
 .mega__panel.is-active { display: grid; }
-.mega__feature { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 3; color: #fff; }
+.mega__feature { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 3; color: #fff; background: var(--olive); }   /* olive shows while the photo loads on first open */
 .mega__feature img { width: 100%; height: 100%; object-fit: cover; transition: scale 1.2s var(--ease-out); }
 .mega__feature:hover img { scale: 1.05; }
 .mega__feature p { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 22px 20px; font-size: 21px; line-height: 26px; background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, .72)); }
