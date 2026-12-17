@@ -46,7 +46,10 @@
 .js .site-header::before { content: ""; position: absolute; inset: 0; background: #fff; opacity: 0; transition: opacity .4s var(--ease); }
 .js .site-header.is-solid { height: 82px; box-shadow: 0 1px 0 var(--hairline), 0 18px 40px -28px rgba(28, 20, 23, .35); }
 .js .site-header.is-solid::before { opacity: 1; }
-.js .site-header__logo { z-index: 3; }
+.js .site-header__logo { z-index: 3; overflow: hidden; background-color: transparent; transition: height .5s var(--ease-out), background-color .4s var(--ease); }
+/* white header: the pointed tab becomes a flat olive block, as tall as the bar (95 / 82 / 64px).
+   The box fills with the tab's olive and clips the point, so the logo art itself never changes. */
+.js .site-header.is-solid .site-header__logo { height: 100%; background-color: var(--olive); }
 .js .site-header__hours, .js .site-header__rule { transition: opacity .3s var(--ease); }
 .js .site-header.is-solid .site-header__hours, .js .site-header.is-solid .site-header__rule { opacity: 0; }
 .js .nav, .js .site-header__actions { transition: top .5s var(--ease-out), color .3s var(--ease); }
