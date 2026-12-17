@@ -83,6 +83,19 @@
   transition: clip-path .55s var(--ease-io), visibility 0s .55s;
 }
 .js .mega.open { clip-path: inset(0 0 -90px 0); visibility: visible; transition: clip-path .55s var(--ease-io), visibility 0s; }
+
+/* 1280+: the white header keeps the office hours line and its rule. The bar grows to the logo height (95px)
+   instead of shrinking to 82px, so the nav and actions stay where they were and the mega menu drops below it. */
+@media (min-width: 1280px) {
+  .js .site-header__hours { transition: opacity .3s var(--ease), color .3s var(--ease); }
+  .js .site-header__rule { transition: opacity .3s var(--ease), background-color .3s var(--ease); }
+  .js .site-header.is-solid { height: 95px; }
+  .js .site-header.is-solid .site-header__hours { opacity: 1; color: var(--ink); }
+  .js .site-header.is-solid .site-header__rule { opacity: 1; background: var(--hairline); }
+  .js .site-header.is-solid .nav { top: 44.5px; }
+  .js .site-header.is-solid .site-header__actions { top: 38px; }
+  .js .mega { top: 95px; }
+}
 .js .mega .wrap { padding-top: 0; }   /* the mega sits inside .hero, whose .wrap has the hero padding */
 .mega__panel { display: none; grid-template-columns: 360px 1fr; gap: 80px; padding: 48px 0 52px; }
 .mega__panel.is-active { display: grid; }

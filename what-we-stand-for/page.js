@@ -12,7 +12,7 @@
   const motionOn = document.documentElement.classList.contains('js');
   const go = y => (window.Motion && Motion.scrollTo) ? Motion.scrollTo(y) : scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
   // header (82px solid, 64px on phones) + this page's sticky bar
-  const offset = () => (innerWidth <= 767 ? 116 : 144) - 1;
+  const offset = () => (innerWidth <= 767 ? 116 : innerWidth >= 1280 ? 157 : 144) - 1;   // solid header + this bar
   // a section lands with its heading 40px under the bar (not its full top padding)
   const scrollToEl = el => {
     const t = (el.matches('section') && el.querySelector(':scope > .wrap')) || el;
