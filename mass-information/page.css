@@ -164,6 +164,19 @@
 .access__list { display: grid; grid-template-columns: 1fr 1fr; gap: 52px 48px; list-style: none; }
 .aid { padding-top: 28px; border-top: 1px solid rgba(28, 20, 23, .2); }
 .aid .arch-ico { border-color: var(--olive); }
+/* hover: the arch fills from the bottom and lifts, like the home quick links (olive here, to match the olive outline) */
+.js .aid .arch-ico { isolation: isolate; transition: translate .6s var(--ease-out), color .4s var(--ease); }
+.js .aid .arch-ico::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 28px 28px 0 0; background: var(--olive); scale: 1 0; transform-origin: 50% 100%; transition: scale .55s var(--ease-io); }
+@media (hover: hover) and (pointer: fine) {
+  .js .aid:hover .arch-ico { translate: 0 -4px; color: #fff; }
+  .js .aid:hover .arch-ico::before { scale: 1 1; }
+}
+@media (prefers-reduced-motion: reduce) {   /* no movement: the fill fades in instead of rising */
+  .js .aid .arch-ico { transition: color .3s var(--ease); }
+  .js .aid .arch-ico::before { scale: 1 1; opacity: 0; transition: opacity .3s var(--ease); }
+  .js .aid:hover .arch-ico { translate: none; }
+  .js .aid:hover .arch-ico::before { opacity: 1; }
+}
 .aid__title { margin-top: 20px; font-size: 25px; line-height: 29px; color: var(--olive-dk); }
 .aid > p:not(.aid__check) { margin-top: 10px; font-size: 15px; line-height: 24px; }
 .aid__check { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-style: italic; font-size: 14px; line-height: 20px; color: var(--olive-dk); }   /* wine on cream is 4.2:1, too low for 14px */
